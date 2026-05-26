@@ -1,0 +1,228 @@
+/* إعدادات عامة ريقة */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at center, #1e1e26 0%, #0f0f12 100%);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    overflow: hidden;
+}
+
+/* حاوية المشغل - Premium Dark Glassmorphism */
+.player-container {
+    background: rgba(25, 25, 35, 0.65);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 30px;
+    border-radius: 30px;
+    width: 380px;
+    max-width: 90%;
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5), 
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+/* تأثير الأنيميشن عند التحويم على الكارد */
+.player-container:hover {
+    transform: translateY(-5px);
+}
+
+/* كفر الألبوم */
+.album-art {
+    width: 260px;
+    height: 260px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+    margin-bottom: 25px;
+    position: relative;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.album-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+/* تأثير زووم خفيف للكفر وتوهج لما المزيكا تشتغل */
+.player-container.playing .album-art {
+    box-shadow: 0 15px 40px rgba(124, 77, 255, 0.3);
+}
+.player-container.playing .album-art img {
+    transform: scale(1.05);
+}
+
+/* تفاصيل الأغنية */
+.song-details {
+    text-align: center;
+    margin-bottom: 25px;
+    width: 100%;
+}
+
+.song-details h1 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.song-details p {
+    font-size: 0.9rem;
+    color: #8e8e93;
+    font-weight: 300;
+}
+
+/* شريط التقدم */
+.progress-container {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.06);
+    height: 6px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, #7c4dff, #00e5ff);
+    height: 100%;
+    width: 0%;
+    border-radius: 10px;
+    position: relative;
+    transition: width 0.1s linear;
+}
+
+/* النقطة الصغيرة اللامعة في شريط التقدم */
+.progress-bar::after {
+    content: '';
+    position: absolute;
+    right: -4px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 10px;
+    height: 10px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #00e5ff;
+}
+
+.time-stamps {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: #8e8e93;
+    margin-top: 8px;
+}
+
+/* أزرار التحكم */
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    background: none;
+    border: none;
+    color: #b3b3b3;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    color: #fff;
+}
+
+.sub-btn {
+    font-size: 1.3rem;
+}
+
+/* زر الـ Play الرئيسي */
+.main-btn {
+    font-size: 1.5rem;
+    background: #fff;
+    color: #121212;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    box-shadow: 0 8px 20px rgba(255, 255, 255, 0.15);
+}
+
+.main-btn:hover {
+    transform: scale(1.08);
+    background: #7c4dff;
+    color: #fff;
+    box-shadow: 0 8px 25px rgba(124, 77, 255, 0.4);
+}
+
+.main-btn:active {
+    transform: scale(0.95);
+}
+
+/* التحكم في الصوت */
+.volume-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 80%;
+    margin-top: 5px;
+}
+
+.volume-container i {
+    color: #8e8e93;
+    font-size: 0.9rem;
+    width: 15px;
+}
+
+/* ستايل مخصص للـ Slider بتاع الصوت */
+#volume-slider {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+    outline: none;
+}
+
+#volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+#volume-slider::-webkit-slider-thumb:hover {
+    background: #00e5ff;
+    box-shadow: 0 0 8px #00e5ff;
+}
+
+/* استجابة التصميم للشاشات الصغيرة جداً */
+@media (max-height: 500px) {
+    body { height: auto; padding: 20px 0; }
+    .album-art { width: 180px; height: 180px; }
+}
